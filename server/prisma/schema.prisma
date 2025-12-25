@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String // Hashed
+}
+
+model Crypto {
+  id              Int       @id @default(autoincrement())
+  symbol          String    // e.g. BTC, ETH, USDT
+  name            String    // e.g. Bitcoin
+  type            String    // NATIVE, TOKEN
+  network         String    // e.g. bitcoin, ethereum, binance-smart-chain
+  contractAddress String?   // For tokens
+  decimals        Int       @default(18)
+  rpcUrl          String?   // User defined RPC URL
+  coingeckoId     String?   // For fetching price
+  addresses       Address[]
+  balances        Balance[]
+}
+
+model Address {
+  id        Int       @id @default(autoincrement())
+  address   String
+  label     String?
+  cryptoId  Int
+  crypto    Crypto    @relation(fields: [cryptoId], references: [id])
+  balances  Balance[]
+  createdAt DateTime  @default(now())
+  tags      Tag[]
+}
+
+model Tag {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  color     String?   // Hex color code
+  addresses Address[]
+}
+
+model Balance {
+  id        Int      @id @default(autoincrement())
+  amount    String   // Store as string to handle BigInt precision if needed, or Float for simplicity (user view)
+  rawBalance String  // The precise raw value from chain
+  updatedAt DateTime @default(now())
+  addressId Int
+  cryptoId  Int
+  address   Address  @relation(fields: [addressId], references: [id])
+  crypto    Crypto   @relation(fields: [cryptoId], references: [id])
+}
+
+model Price {
+  id          Int      @id @default(autoincrement())
+  symbol      String   @unique
+  coingeckoId String   @unique
+  priceUsd    Float
+  updatedAt   DateTime @default(now())
+}
+
+model ApiKey {
+  id        Int      @id @default(autoincrement())
+  provider  String   @unique // e.g. etherscan, coinmarketcap
+  key       String
+}
+
+model PriceSettings {
+    id Int @id @default(autoincrement())
+    primarySource String @default("coingecko") // coingecko, coinmarketcap
+    fallbackSource String?
+}
