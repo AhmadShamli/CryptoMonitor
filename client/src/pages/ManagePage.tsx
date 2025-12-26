@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Save, Plus } from 'lucide-react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import api from '../api/axios';
 
 interface Crypto {
@@ -10,7 +10,6 @@ interface Crypto {
 }
 
 const ManagePage = () => {
-    const navigate = useNavigate();
     const [cryptos, setCryptos] = useState<Crypto[]>([]);
 
     // Forms

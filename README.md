@@ -1,63 +1,77 @@
-# Multi Crypto Address Balance Monitor
+# CryptoMonitor
 
-A web application to monitor cryptocurrency balances across multiple addresses and chains.
+A self-hosted multi-cryptocurrency address balance monitor with a premium dark-mode dashboard.
 
 ## Features
-- **Multi-Chain Support**: Monitor Native Coins (ETH, BTC) and Tokens (ERC20/BEP20).
-- **Custom RPC**: Configure custom RPC URLs for any EVM-compatible chain.
-- **Price Aggregation**: Fetches real-time prices from CoinGecko with caching.
-- **Premium UI**: Dark mode Dashboard with asset breakdown.
-- **Single User Auth**: Secure access.
 
-## Tech Stack
-- **Frontend**: React, Vite, Tailwind CSS, Lucide Icons.
-- **Backend**: Node.js, Express, TypeScript, Prisma (SQLite).
+- 🔐 **Single-User Auth** - First registration claims the app
+- 💰 **Multi-Chain Support** - Native coins + ERC20/BEP20 tokens
+- 🔗 **Custom RPC** - Use any EVM-compatible RPC endpoint
+- 📊 **Price Tracking** - CoinGecko integration with fallback support
+- 🏷️ **Address Tags** - Organize addresses with multiple tags
+- 🔍 **Dashboard Filtering** - Filter assets by tags
+- ⚙️ **Configurable** - Set primary/fallback price sources and API keys
 
-## Setup & Run
-
-### Prerequisites
-- Node.js v18+
+## Quick Start
 
 ### 1. Install Dependencies
 ```bash
-# Backend
-cd server
-npm install
-# Frontend
-cd ../client
-npm install
+npm run install:all
 ```
 
 ### 2. Configure Environment
-Create `server/.env` (already done by agent):
-```
+Edit `server/.env`:
+```env
 DATABASE_URL="file:./dev.db"
-JWT_SECRET="your-secret"
+JWT_SECRET="your-secret-key"
 PORT=3001
 ```
 
-### 3. Run Application
-Run both servers concurrently:
+### 3. Run
 
-**Terminal 1 (Backend):**
+**Development** (hot-reload):
 ```bash
-cd server
 npm run dev
 ```
 
-**Terminal 2 (Frontend):**
+**Production**:
 ```bash
-cd client
-npm run dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:3001](http://localhost:3001)
 
 ## Usage
-1. **Register**: Create an account.
-2. **Manage Assets**: Go to "Add Asset" -> "Manage".
-3. **Add Crypto**: 
-   - Add "Ethereum" (Symbol: ETH, Type: NATIVE, CoingeckoID: ethereum, RPC: https://eth.llamarpc.com).
-   - Add "USDT" (Symbol: USDT, Type: TOKEN, Contract: 0xdac..., RPC: https://eth.llamarpc.com).
-4. **Add Address**: Add your wallet addresses linked to the configured cryptos.
-5. **Dashboard**: View your total balance and asset list.
+
+1. **Register** - Create your account (only first user allowed)
+2. **Add Crypto** - Go to Manage → Add Cryptocurrency (set Symbol, RPC URL, CoinGecko ID)
+3. **Add Address** - Add wallet addresses with optional labels and tags
+4. **Monitor** - View balances and total USD value on the Dashboard
+5. **Settings** - Configure price sources and API keys
+
+## Tech Stack
+
+- **Frontend**: React, Vite, Tailwind CSS, Lucide Icons
+- **Backend**: Express, TypeScript, Prisma, SQLite
+- **Auth**: JWT-based single-user authentication
+
+## Project Structure
+
+```
+├── client/          # React frontend (builds to server/public)
+├── server/          # Express backend
+│   ├── prisma/      # Database schema
+│   ├── src/         # Server source
+│   └── public/      # Built frontend (auto-generated)
+└── package.json     # Root scripts
+```
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run install:all` | Install all dependencies |
+| `npm run dev` | Run dev servers (client + backend) |
+| `npm run build` | Build for production |
+| `npm start` | Start production server |

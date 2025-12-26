@@ -6,11 +6,11 @@ import ManagePage from './pages/ManagePage'; // Import ManagePage
 import SettingsPage from './pages/SettingsPage';
 import { isAuthenticated } from './services/auth';
 
-const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   if (!isAuthenticated()) {
     return <Navigate to="/login" replace />;
   }
-  return children;
+  return <>{children}</>;
 };
 
 function App() {
